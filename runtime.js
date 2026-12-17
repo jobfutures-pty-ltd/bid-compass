@@ -267,7 +267,7 @@
     $('bc-gate').hidden = true; $('bc-app').hidden = false;
     $('bc-who').textContent = `${AUTH.name} · ${AUTH.role === 'coact_editor' ? 'CoAct' : AUTH.organisation}${AUTH.is_decision_maker ? ' (decision-maker)' : ''}`;
     $('bc-out').addEventListener('click', () => sb.auth.signOut().then(() => location.reload()));
-    const html = await (await fetch('page.html', { cache: 'no-cache' })).text();
+    const html = (await (await fetch('page.html', { cache: 'no-cache' })).text()).replace(/\/_blob\/([0-9a-f]+)/g, 'assets/$1.png'); // artifact images are copied into assets/
     const root = $('dash-root'); root.innerHTML = html; // the page's own markup, from this site
     new MutationObserver(ms => ms.forEach(m => { if (m.type === 'attributes') wantSources(m.target.parentNode || root); else m.addedNodes.forEach(n => n.nodeType === 1 && wantSources(n.parentNode || root)); }))
       .observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-source'] });

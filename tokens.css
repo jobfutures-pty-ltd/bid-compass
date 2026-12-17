@@ -36,3 +36,4 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .bc-primary:disabled{opacity:.6;cursor:default}
 .bc-msg{min-height:1.4em;margin:4px 0 0;font-size:.875rem}
 .bc-small{font-size:.8125rem;color:var(--color-fg-muted);margin:16px 0 0}
+[hidden]{display:none!important}
