@@ -1,0 +1,58 @@
+/* Bid Compass: Phase 1 readability and layout fixes (9 December 2026) */
+.lmb.lmb-app{--cds-font-size-body:.9375rem;--cds-font-size-caption:.8125rem;--t-bo:.9375rem;--t-ca:.8125rem;--t-mi:.8125rem;--color-fg-muted:color-mix(in srgb,var(--color-fg) 76%,var(--color-bg));font-size:.9375rem}
+.lmb.lmb-app :is(.lmb-note,.lmb-flag,.lma-asof,.dc-meta,.pj-meta,.rb-pos,.lma-sub,figcaption,.lma-key,.lma-more,.dc-add,.lma-kpi .m,.lma-kpi .t,.lma-rank .d,.lma-points-h,.lmb-sidefoot){font-size:.8125rem!important}
+.lmb.lmb-app :is(.lma-chip,.lmb-badge,.lma-c21,.lma-eyebrow,.lma-label,.qn,.lma-progress button .n,.lmb-subnav .lma-progress button .n,.lmb-subnav .lma-progress button .lma-chip,.lma-progress .lma-chip,.lma-implist .lma-chip,.lma-lrow .lma-chip){font-size:.8125rem!important}
+.lmb.lmb-app :is(.dc-others,.dc-org):before{font-size:.8125rem!important}
+#labour :is(p,li,dd){max-width:90ch}
+#labour .lma-step{font-size:.9375rem}
+
+/* Sticky header on one line, and step headings that land below it */
+#a-regionbar.rb{padding:10px 16px;gap:0}
+#a-regionbar .rb-top{flex-wrap:nowrap;gap:12px 20px}
+#a-regionbar .rb-cur{flex-wrap:nowrap;align-items:baseline;gap:4px 14px;min-width:0}
+#a-regionbar .rb-cur b{font-size:1.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#a-regionbar .rb-pos{white-space:nowrap;font-size:.875rem!important}
+#a-regionbar .rb-ctrl select{min-width:16rem}
+#a-step,#a-sources,.lma-fn li,#a-decide{scroll-margin-top:var(--rb-h,96px)}
+@media(max-width:40rem){#a-regionbar .rb-top{flex-wrap:wrap}#a-regionbar .rb-ctrl select{min-width:0}}
+
+/* Suggested stance card: colour matches the meaning, white text */
+.lma-scorecard[data-tone=amber]{background:#8A5300!important}
+.lma-scorecard[data-tone=green]{background:#1D6B40!important}
+.lma-scorecard[data-tone=grey]{background:#4A5559!important}
+.lma-scorecard,.lma-scorecard :is(.lma-label,.lma-sub,.lma-big){color:#fff!important}
+.lma-scorecard .lma-chip{background:#fff!important;color:#1E2A27!important}
+
+/* What is happening? / Why does it matter? as two equal columns */
+.lma-lead{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 32px!important}
+.lma-lead>.lma-bid,.lma-lead>.lma-q5{grid-column:1/-1}
+.lma-lead>.lma-bid{border-top:1px solid var(--color-border-line);padding-top:16px}
+@media(max-width:52rem){.lma-lead{grid-template-columns:1fr!important}}
+.lma-lead .lma-q h3{font-size:1rem!important}
+.lma-lead p,.lma-finding p,.lma-bid p{font-size:.9375rem!important;line-height:1.6!important}
+.lma-lead-score{color:var(--color-fg)!important;font-size:.9375rem!important;display:block!important}
+.lma-labels{grid-template-columns:max-content 1fr}
+.lma-lrow p{color:var(--color-fg)!important;font-size:.9375rem!important}
+.lma-why{grid-column:1/-1;margin:6px 0 0!important}
+
+/* Footnote numbers in place of "Based on" lines */
+.lma-fn-sup{line-height:0;margin-left:2px}
+.lma-fnref{font-size:.8125rem;font-weight:600;color:var(--color-fg);text-decoration:underline;text-underline-offset:2px;padding:0 2px}
+.lma-implist li{grid-template-columns:auto 1fr}
+.lma-implist .imp-t{font-size:.9375rem}
+#a-fn-wrap{margin:8px 0 12px}
+#a-fn-wrap h4{margin:0 0 6px;font-size:.9375rem}
+.lma-fn{margin:0;padding-left:1.4rem;display:grid;gap:4px;font-size:.875rem}
+
+/* Tables: no scrolling box inside the page, larger text */
+#labour .lmb-tablebox{max-height:none!important;overflow-y:visible!important;overflow-x:auto}
+#labour .lmb th{position:static!important}
+#labour .lmb table,#labour table{font-size:.875rem!important}
+#labour .lmb th,#labour th{font-size:.875rem!important}
+.lma-showall{margin:6px 0 0;font-size:.875rem!important;font-weight:600}
+
+/* Charts: larger axis text */
+.lmb-chart svg .tick text,.lmb-main svg .tick text,#labour svg .tick text{font-size:13px!important}
+
+/* Section headings inside charts */
+#a-charts h4{font-size:.9375rem!important;text-transform:none!important;letter-spacing:0!important}

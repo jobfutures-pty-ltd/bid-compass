@@ -1,0 +1,38 @@
+/* Bid Compass standalone: design tokens the page expects (the Claude dashboard supplies these there). */
+:root{
+  --font-anthropic-sans:'Poppins',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --font-anthropic-serif:Georgia,'Times New Roman',serif;
+  --cds-font-size-caption:.8125rem;--cds-font-size-body:.9375rem;--cds-font-size-heading:1.25rem;--cds-font-size-title:1.75rem;
+  --cds-font-weight-medium:500;
+  --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-gap-xl:32px;
+  --cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:20px;--cds-pad-xl:32px;
+  --cds-radius:8px;
+  --color-fg:#1d1d1b;--color-fg-muted:#5b5b57;--color-bg:#ffffff;--color-bg-subtle:#f6f6f3;--color-panel:#f7f7f5;
+  --color-border-line:#e2e0da;--color-ok:#2e7d32;--color-warn:#a65f00;--color-bad:#c62828;
+  --cds-chart-muted:#cfccc5;--cds-chart-grid:#ecebe7;--cds-chart-axis:#c4c2bc;--cds-chart-reference:#9a9893;--cds-chart-status-critical:#c62828;
+  --cds-text-secondary:#5b5b57;--cds-surface-popover:#ffffff;--cds-border:#e2e0da;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);
+  --cds-dur-slow:.4s;--cds-ease-out:cubic-bezier(.2,.8,.2,1);
+  --bc-c0:#2A7F7C;--bc-c1:#D0532E;--bc-c2:#A3428F;--bc-c3:#6B7A1F;
+}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:15px;line-height:1.5}
+#dash-root{padding:20px 24px;max-width:1400px;margin:0 auto}
+@media(max-width:40rem){#dash-root{padding:12px}}
+.dash-skeleton{position:relative;min-height:1.2em}
+.dash-skeleton>*{visibility:hidden}
+.dash-skeleton::after{content:'';position:absolute;inset:2px 0;border-radius:6px;background:linear-gradient(90deg,var(--color-panel),var(--color-border-line),var(--color-panel));background-size:200% 100%;animation:bc-sk 1.2s linear infinite}
+@keyframes bc-sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion: reduce){.dash-skeleton::after{animation:none}}
+.dash-select{appearance:auto}
+/* Sign-in and top bar */
+.bc-bar{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:8px 24px;border-bottom:1px solid var(--color-border-line);font-size:.875rem;color:var(--color-fg-muted)}
+.bc-bar button{font:inherit;background:none;border:1px solid var(--color-border-line);border-radius:8px;padding:4px 10px;cursor:pointer;color:var(--color-fg)}
+#bc-gate{min-height:100vh;display:grid;place-items:center;background:var(--color-bg-subtle);padding:16px}
+.bc-card{background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:14px;padding:32px;max-width:420px;width:100%}
+.bc-card h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:1.75rem;margin:0 0 8px}
+.bc-lead{margin:0 0 16px}
+.bc-form{display:grid;gap:8px}
+.bc-form input{font:inherit;padding:10px 12px;border:1px solid var(--color-border-line);border-radius:8px}
+.bc-primary{font:inherit;font-weight:600;padding:10px 14px;border:0;border-radius:8px;background:var(--bc-c0);color:#fff;cursor:pointer}
+.bc-primary:disabled{opacity:.6;cursor:default}
+.bc-msg{min-height:1.4em;margin:4px 0 0;font-size:.875rem}
+.bc-small{font-size:.8125rem;color:var(--color-fg-muted);margin:16px 0 0}
