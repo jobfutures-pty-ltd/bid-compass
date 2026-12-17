@@ -18,28 +18,52 @@
   function screen(html) { const g = $('bc-gate'); g.hidden = false; g.replaceChildren(); g.append(html); $('bc-app').hidden = true; }
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+  function linkError() {
+    // A link that failed (already used, or expired) comes back with the reason in the address.
+    const q = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
+    const bad = q.get('error_code') || q.get('error');
+    if (bad) history.replaceState(null, '', location.origin + location.pathname);
+    return bad ? 'That sign-in link had already been used or had expired. Email security can open links before you do. Use the code from the email instead, or ask for a new one.' : '';
+  }
+
   function showSignIn(note) {
     const box = el('div', 'bc-card');
     box.append(el('h1', null, 'Bid Compass'), el('p', 'bc-lead', 'Sign in with the email address CoAct invited.'));
     const f = el('form', 'bc-form'), lab = el('label', null, 'Email address'), inp = el('input');
     inp.type = 'email'; inp.required = true; inp.autocomplete = 'email'; inp.id = 'bc-email';
     lab.htmlFor = 'bc-email';
-    const btn = el('button', 'bc-primary', 'Email me a sign-in link'); btn.type = 'submit';
+    const btn = el('button', 'bc-primary', 'Email me a sign-in code'); btn.type = 'submit';
     const msg = el('p', 'bc-msg', note || ''); msg.setAttribute('role', 'status');
     f.append(lab, inp, btn, msg);
+    // Step 2: type the code from the email. Email scanners cannot use a code up, as they can a link.
+    const f2 = el('form', 'bc-form'), lab2 = el('label', null, 'Code from the email'), code = el('input');
+    code.id = 'bc-code'; code.inputMode = 'numeric'; code.autocomplete = 'one-time-code'; code.required = true; code.pattern = '[0-9]{6,10}';
+    lab2.htmlFor = 'bc-code';
+    const btn2 = el('button', 'bc-primary', 'Sign in'); btn2.type = 'submit';
+    const msg2 = el('p', 'bc-msg'); msg2.setAttribute('role', 'status');
+    f2.append(lab2, code, btn2, msg2); f2.hidden = true;
+    let sentTo = '';
     f.addEventListener('submit', async e => {
       e.preventDefault(); btn.disabled = true; msg.textContent = 'Sending…';
+      sentTo = inp.value.trim().toLowerCase();
       const { error } = await sb.auth.signInWithOtp({
-        email: inp.value.trim().toLowerCase(),
+        email: sentTo,
         options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname }
       });
       // The same answer whether or not the address is invited, so the page never confirms who has access.
       msg.textContent = error && /rate|too many/i.test(error.message)
         ? 'Too many attempts. Wait a few minutes and try again.'
-        : 'If this address has been invited, a sign-in link is on its way. Open it on this device.';
-      btn.disabled = false;
+        : 'If this address has been invited, an email is on its way. Type the code from it below.';
+      btn.disabled = false; btn.textContent = 'Send a new code';
+      f2.hidden = false; code.focus();
     });
-    box.append(f, el('p', 'bc-small', 'Access is by invitation only. Contact CoAct if you need access.'));
+    f2.addEventListener('submit', async e => {
+      e.preventDefault(); btn2.disabled = true; msg2.textContent = 'Checking…';
+      const { error } = await sb.auth.verifyOtp({ email: sentTo, token: code.value.replace(/\D/g, ''), type: 'email' });
+      if (error) { msg2.textContent = 'That code did not work. Check it, or send a new code. Codes expire after an hour.'; btn2.disabled = false; return; }
+      msg2.textContent = 'Signed in. Loading…';
+    });
+    box.append(f, f2, el('p', 'bc-small', 'Access is by invitation only. Contact CoAct if you need access.'));
     screen(box);
   }
 
@@ -57,7 +81,7 @@
   const start = () => starting || (starting = start0());
   async function start0() {
     const { data: { session } } = await sb.auth.getSession();
-    if (!session) { starting = null; return showSignIn(); }
+    if (!session) { starting = null; return showSignIn(linkError()); }
     const { data: prof } = await sb.from('profiles').select('user_id,full_name,organisation,org_key,role,is_decision_maker,active').eq('user_id', session.user.id).maybeSingle();
     if (!prof || !prof.active) { starting = null; return showNoAccess(session.user.email); }
     UID = prof.user_id;
