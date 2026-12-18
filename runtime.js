@@ -267,7 +267,7 @@
     window.dash = dash;
     window.claude = { use: async name => name === 'db' ? DB : name === 'user' ? USER : null };
     $('bc-gate').hidden = true; $('bc-app').hidden = false;
-    $('bc-who').textContent = `${AUTH.name} · ${AUTH.role === 'coact_editor' ? 'CoAct' : AUTH.organisation}${AUTH.is_decision_maker ? ' (decision-maker)' : ''}`;
+    $('bc-who').textContent = `${AUTH.name} · ${AUTH.organisation}${AUTH.is_decision_maker ? ' (decision-maker)' : ''}`;
     $('bc-out').addEventListener('click', () => sb.auth.signOut().then(() => location.reload()));
     const html = (await (await fetch('page.html', { cache: 'no-cache' })).text()).replace(/\/_blob\/([0-9a-f]+)/g, 'assets/$1.png'); // artifact images are copied into assets/
     const root = $('dash-root'); root.innerHTML = html; // the page's own markup, from this site
