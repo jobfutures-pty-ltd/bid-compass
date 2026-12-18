@@ -2,6 +2,7 @@
 // every read and write is checked by Supabase's row level security.
 // Never put a service-role key in this file.
 window.BC_CONFIG={
+ "withheld": ["employers"],
  "url": "https://dlebwidnrnjwqqqxdpqy.supabase.co",
  "key": "sb_publishable_mobP4tGq0W_nXvUT8ixlZQ_koW6adIl",
  "bucket": "bid-compass-data",

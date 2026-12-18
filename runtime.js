@@ -125,6 +125,8 @@
   const dash = {
     data(id) {
       if (!C.datasets[id]) return { status: 'missing', data: [], message: 'Unknown source' };
+      // Files kept off the site on purpose (employer names): the page leaves out what uses them, with no error.
+      if ((C.withheld || []).includes(id)) return { status: 'withheld', data: [] };
       if (!cache[id]) { cache[id] = { status: 'loading', data: [] }; load(id); }
       return cache[id];
     },
